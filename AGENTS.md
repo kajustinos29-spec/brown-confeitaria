@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Brown (project rules)
+
+- Each collection is one table with `id`, `user_id`, `dados jsonb`; all writes go through the `salvar_lote` RPC as a list of ops. Why: multi-record automations must be all-or-nothing.
+- Costs, totals, reservations and goals are never stored; compute them in `src/lib/brown/calculos.ts` from current state. Why: a price change must update everything.
+- Cross-module effects live in `src/lib/brown/automacoes.ts` as pure functions returning ops, covered by `src/test/brown.test.ts`. Why: idempotent and testable.
