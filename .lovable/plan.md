@@ -1,6 +1,6 @@
 # Brown — sistema de gestão da doceria
 
-Um programa completo em um único arquivo HTML, que abre em qualquer navegador, guarda tudo no próprio aparelho e começa totalmente vazio.
+Um site completo de gestão, com conta protegida por e-mail e senha. Tudo fica salvo na sua conta, acessível de qualquer aparelho, e começa totalmente vazio.
 
 ## Visual (seguindo o print)
 
@@ -12,6 +12,12 @@ Um programa completo em um único arquivo HTML, que abre em qualquer navegador, 
 - Letra geométrica e arredondada como a do print (Poppins), números bem legíveis.
 - Ícones em SVG de uma cor, sem emojis. Tema claro, escuro e automático.
 - Estados vazios amigáveis com botão para criar o primeiro item.
+
+## Acesso
+
+- Tela de entrada com e-mail e senha, criação de conta e "esqueci minha senha" (redefinição por e-mail).
+- Cada conta vê apenas os próprios dados; nada do sistema abre sem entrar.
+- Botão de sair no menu.
 
 ## Módulos
 
@@ -60,16 +66,16 @@ Compra ──> Financeiro <─────────────────�
 
 ## Entrega
 
-1. Arquivo único `brown.html` salvo nos seus Arquivos, pronto para baixar e abrir com dois cliques. O mesmo arquivo aparece na pré-visualização do projeto para você acompanhar.
-2. Código organizado por módulo e comentado em português.
+1. Site funcionando na pré-visualização, pronto para publicar e acessar por um endereço na internet (em vez de um arquivo HTML único).
+2. Código organizado por módulo e comentado.
 3. Guia de uso passo a passo (insumos > receitas > produtos > primeiro pedido) e lista de melhorias futuras, na resposta final.
 
-Ordem de construção: base visual e navegação > Insumos > Receitas > Produtos > Clientes > Pedidos e automações > Produção > Financeiro > Dashboard > Marketing > Relatórios > Configurações e backup > testes do fluxo completo.
+Ordem de construção: conta e acesso > base visual e navegação > Insumos > Receitas > Produtos > Clientes > Pedidos e automações > Produção > Financeiro > Dashboard > Marketing > Relatórios > Configurações e backup > testes do fluxo completo.
 
 ## Detalhes técnicos
 
-- HTML + CSS + JavaScript puro, sem bibliotecas; única dependência externa é a fonte (com alternativa do sistema se estiver sem internet).
-- Estrutura de dados (um objeto versionado no localStorage):
+- Site construído no próprio projeto, com Lovable Cloud para contas (e-mail e senha) e para guardar os dados.
+- Estrutura de dados (tabelas no banco do Lovable Cloud, cada registro ligado à conta dona e protegido por regras de acesso por conta):
   - `config` (nome, logo, tema, margem, moeda, unidades, contador de pedidos)
   - `insumos` (dados, estoque, mínimo, custo médio, `lotes[]`, `historicoPreco[]`), `movimentos` (entrada, perda, reserva, consumo)
   - `receitas` (`itens[]`, rendimento, tempos, validade, preparo, custo de produção vinculado)
@@ -80,14 +86,15 @@ Ordem de construção: base visual e navegação > Insumos > Receitas > Produtos
   - `lancamentos` (tipo, data, categoria, valor, forma, status, conta, origem), `recorrentes`, `custosProducao`, `metas`
   - `conteudos`, `campanhas`, `ideias`, `marca`
 - Lançamentos automáticos guardam a origem (pedido ou compra) para serem atualizados ou desfeitos sem duplicar.
-- Gravação protegida: se o salvamento falhar, o estado anterior é mantido e a usuária é avisada.
-- Gráficos desenhados em SVG, sem biblioteca.
-- Fotos são reduzidas e comprimidas ao enviar. Fotos e vídeos ficam no armazenamento de arquivos do navegador (IndexedDB), porque o localStorage comporta só cerca de 5 MB; vídeos terão limite de tamanho e opção de usar link.
-- Backup JSON inclui todos os dados e as fotos; importar valida o arquivo antes de substituir e oferece baixar um backup do estado atual.
+- Gravação protegida: se o salvamento falhar, a tela mantém o que foi digitado e a usuária é avisada. Automações com várias gravações (confirmar pedido, entrada de compra, marcar produzido) acontecem de uma vez só, tudo ou nada.
+- Gráficos desenhados em SVG.
+- Fotos são reduzidas e comprimidas ao enviar. Fotos e vídeos ficam no armazenamento de arquivos da conta, privados; vídeos terão limite de tamanho e opção de usar link.
+- Backup JSON inclui todos os dados da conta (fotos e vídeos ficam guardados na conta); importar valida o arquivo antes de substituir e oferece baixar um backup do estado atual.
 - Impressão/PDF por folha de estilo de impressão (recibo, cardápio, relatórios).
-- Verificação: testes automatizados no navegador do fluxo insumo > receita > produto > pedido confirmado > produção > financeiro, backup e os três temas.
+- Verificação: testes automatizados no navegador do fluxo criar conta > entrar > insumo > receita > produto > pedido confirmado > produção > financeiro, backup e os três temas.
 
 ## Limites a saber
 
-- Os dados ficam só no navegador e no aparelho onde o arquivo é usado; o backup é o que protege contra perda e permite trocar de aparelho.
-- Limpar os dados do navegador apaga tudo, por isso haverá lembrete periódico de backup no Dashboard.
+- Os dados ficam só na sua conta, na internet: é preciso estar conectada para usar, e dá para entrar de qualquer aparelho com o mesmo e-mail e senha.
+- O backup em JSON continua disponível como cópia de segurança extra.
+- Qualquer pessoa com o endereço do site consegue criar uma conta própria (vazia e separada da sua); se preferir, posso fechar o cadastro depois que a sua conta existir.
